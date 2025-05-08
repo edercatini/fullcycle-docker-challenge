@@ -1,0 +1,43 @@
+version: '3.7'
+
+services:
+    nginx:
+        container_name: nginx
+        build:
+            context: ./nginx
+        restart: always
+        ports:
+            - '8080:80'
+        networks:
+            - node-network
+        depends_on:
+            - node
+
+    node:
+        container_name: node
+        restart: always
+        build:
+            context: ./node
+        depends_on:
+            - db
+        networks:
+            - node-network
+
+    db:
+        container_name: db
+        build:
+            context: ./mysql
+        restart: always
+        tty: true
+        networks:
+            - node-network
+        volumes:
+            - ./mysql/volume:/var/lib/mysql
+        environment:
+            - MYSQL_DATABASE=nodedb
+            - MYSQL_ROOT_PASSWORD=root
+
+networks:
+    node-network:
+        name: node-network
+        driver: bridge
