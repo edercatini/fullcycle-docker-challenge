@@ -1,6 +1,5 @@
 FROM node:18 AS builder
 WORKDIR /app
 COPY . .
-RUN npm i
 EXPOSE 3000
-CMD [ "npm", "start" ]
+ENTRYPOINT [ "sh", "-c", "npm install && npm start" ]
